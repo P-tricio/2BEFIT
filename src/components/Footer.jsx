@@ -114,8 +114,22 @@ const Footer = () => {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="mt-8 pt-8 text-center origin-left"
+          className="mt-8 pt-8 text-center origin-left space-y-4"
         >
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <Link to="/aviso-legal" className="hover:text-emerald-400 transition-colors">
+              Aviso Legal
+            </Link>
+            <Link to="/privacidad" className="hover:text-emerald-400 transition-colors">
+              Política de Privacidad
+            </Link>
+            <Link to="/cookies" className="hover:text-emerald-400 transition-colors">
+              Política de Cookies
+            </Link>
+            <Link to="/condiciones-garantia" className="hover:text-emerald-400 transition-colors">
+              Condiciones de Garantía
+            </Link>
+          </div>
           <p className="text-slate-500 text-xs tracking-widest uppercase">
             Transformando cuerpos. Cambiando mentalidades.
           </p>

@@ -4,6 +4,12 @@ import Header from "./components/Header";
 import Home from "./components/Home";
 import InPersonTraining from "./components/InPersonTraining";
 import LocalLandingPage from "./components/LocalLandingPage";
+import {
+  AvisoLegalPage,
+  PrivacidadPage,
+  CookiesPage,
+  CondicionesGarantiaPage,
+} from "./components/LegalPages";
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import { useTranslation } from "./i18n/LanguageProvider";
@@ -82,6 +88,10 @@ function App() {
           <Route path="/entrenamiento-presencial" element={<InPersonTraining />} />
           <Route path="/entrenador-personal-marbella" element={<LocalLandingPage cityKey="marbella" />} />
           <Route path="/entrenador-personal-estepona" element={<LocalLandingPage cityKey="estepona" />} />
+          <Route path="/aviso-legal" element={<AvisoLegalPage />} />
+          <Route path="/privacidad" element={<PrivacidadPage />} />
+          <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/condiciones-garantia" element={<CondicionesGarantiaPage />} />
         </Routes>
       </main>
       <FloatingWhatsApp />

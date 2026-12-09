@@ -41,3 +41,5 @@ id_ed25519*
 *firebase-adminsdk*.json
 secrets.*
 repomix-output.xml
+.vercel
+.env*

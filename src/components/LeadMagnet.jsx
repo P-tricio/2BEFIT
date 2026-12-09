@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "../i18n/LanguageProvider";
 import {
   FileDown,
@@ -41,6 +42,8 @@ const LeadMagnet = () => {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const sectionRef = useRef(null);
 
@@ -83,6 +86,15 @@ const LeadMagnet = () => {
       return;
     }
 
+    if (!privacyAccepted) {
+      setErrorMsg(
+        lang === "en"
+          ? "Please accept the Privacy Policy before downloading the guide."
+          : "Debes aceptar la Política de Privacidad antes de descargar la guía."
+      );
+      return;
+    }
+
     setErrorMsg("");
     setIsSubmitting(true);
 
@@ -95,6 +107,9 @@ const LeadMagnet = () => {
       mainGoal,
       language: lang,
       source: "landing_web",
+      privacyAccepted: true,
+      marketingConsent: Boolean(marketingConsent),
+      consentTimestamp: new Date().toISOString(),
       createdAt: new Date().toISOString(),
     };
 
@@ -409,6 +424,52 @@ const LeadMagnet = () => {
                     />
                   </div>
 
+                  <div className="space-y-2.5 pt-1 text-xs text-emerald-100/85">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={privacyAccepted}
+                        onChange={(e) => {
+                          setPrivacyAccepted(e.target.checked);
+                          if (e.target.checked) setErrorMsg("");
+                        }}
+                        className="mt-0.5 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-400"
+                      />
+                      <span className="leading-relaxed">
+                        {lang === "en" ? (
+                          <>
+                            I accept the{" "}
+                            <Link to="/privacidad" className="text-emerald-300 underline font-semibold">
+                              Privacy Policy
+                            </Link>{" "}
+                            (data sent via FormSubmit to deliver the selected PDF guide). *
+                          </>
+                        ) : (
+                          <>
+                            He leído y acepto la{" "}
+                            <Link to="/privacidad" className="text-emerald-300 underline font-semibold">
+                              Política de Privacidad
+                            </Link>{" "}
+                            para recibir y desbloquear la guía (procesado vía FormSubmit). *
+                          </>
+                        )}
+                      </span>
+                    </label>
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={marketingConsent}
+                        onChange={(e) => setMarketingConsent(e.target.checked)}
+                        className="mt-0.5 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-400"
+                      />
+                      <span className="leading-relaxed text-emerald-100/70">
+                        {lang === "en"
+                          ? "I agree to receive training tips and offers from 2BEFIT by email or WhatsApp (optional)."
+                          : "Autorizo a 2BEFIT a contactarme por email o WhatsApp sobre programas de entrenamiento (opcional)."}
+                      </span>
+                    </label>
+                  </div>
+
                   {errorMsg && (
                     <p className="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2">
                       {errorMsg}
@@ -424,9 +485,12 @@ const LeadMagnet = () => {
                     {isSubmitting ? data.form.submitting_cta : data.form.submit_cta}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 text-[11px] text-emerald-100/65 mt-1">
-                    <ShieldCheck size={14} className="text-emerald-400 flex-shrink-0" />
-                    <span>{data.form.privacy_note}</span>
+                  <div className="flex items-start gap-2 text-[10px] text-emerald-100/65 mt-1 leading-relaxed">
+                    <ShieldCheck size={14} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                    <span>
+                      {data.form.privacy_note} Responsable: Patricio Escabias (2BEFIT) · Finalidad: envío de guía y contacto autorizado · Derechos en{" "}
+                      <Link to="/privacidad" className="underline text-emerald-300">Privacidad</Link> o patricio@2befit.online.
+                    </span>
                   </div>
                 </form>
               )}
