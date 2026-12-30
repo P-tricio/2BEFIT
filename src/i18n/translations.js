@@ -63,22 +63,18 @@ export const translations = {
         {
           title: "Free initial consultation",
           desc: "We talk about your goals, experience and current situation to understand your specific needs.",
-          icon: "📞",
         },
         {
           title: "Plan design",
           desc: "We create your personalized training and nutrition program tailored to your goals and lifestyle.",
-          icon: "📋",
         },
         {
           title: "Train!",
           desc: "Access your routines and guidelines through our app. Train whenever and wherever you want with all the necessary material.",
-          icon: "💪",
         },
         {
           title: "Follow-up and adjustments",
           desc: "We review your progress weekly and adjust the plan according to your results and feedback to maximize success.",
-          icon: "📈",
         },
       ],
       cta: "I want to start my transformation",
@@ -122,7 +118,8 @@ export const translations = {
       pack: {
         transform: "Transformation Pack",
         basic: {
-          badge: "Save 175€",
+          badge: "6-Month Individual",
+          savings: "Save 175€",
           name: "Pack Basic",
           price_total: "599€",
           period: "6 months",
@@ -138,7 +135,8 @@ export const translations = {
           cta: "Start Pack Basic",
         },
         top: {
-          badge: "Save 295€",
+          badge: "Pro Coaching",
+          savings: "Save 295€",
           name: "Pack Top",
           price_total: "899€",
           period: "6 months",
@@ -154,7 +152,8 @@ export const translations = {
           cta: "Start Pack Top",
         },
         duo: {
-          badge: "Save 399€ · Couples Flagship ⭐",
+          badge: "Recommended · Couples",
+          savings: "Save 399€",
           name: "Couples / Duo Program",
           price_total: "1.399€",
           period: "6 months (2 people)",
@@ -335,17 +334,14 @@ export const translations = {
         {
           title: "Effective routines",
           desc: "Exercises and techniques to maximize your results",
-          icon: "💪",
         },
         {
           title: "Nutrition tips",
           desc: "Practical advice for healthy eating",
-          icon: "🥗",
         },
         {
           title: "Daily motivation",
           desc: "Inspiration to keep your fitness commitment",
-          icon: "🎯",
         },
       ],
       cta: "Follow on Instagram",
@@ -451,22 +447,18 @@ export const translations = {
         {
           title: "Consulta inicial gratuita",
           desc: "Hablamos de tus objetivos, experiencia y situación actual para entender tus necesidades específicas.",
-          icon: "📞",
         },
         {
           title: "Diseño de tu plan",
           desc: "Creamos tu programa personalizado de entrenamiento y nutrición adaptado a tus metas y estilo de vida.",
-          icon: "📋",
         },
         {
           title: "¡A entrenar!",
           desc: "Accede a tus rutinas y pautas a través de nuestra app. Entrena cuando y donde quieras con todo el material necesario.",
-          icon: "💪",
         },
         {
           title: "Seguimiento y ajustes",
           desc: "Revisamos tu progreso semanalmente y ajustamos el plan según tus resultados y feedback para maximizar tu éxito.",
-          icon: "📈",
         },
       ],
       cta: "Quiero empezar mi transformación",
@@ -510,7 +502,8 @@ export const translations = {
       pack: {
         transform: "Pack Transformación",
         basic: {
-          badge: "Ahorra 175€",
+          badge: "Pack 6 meses",
+          savings: "Ahorras 175€",
           name: "Pack Basic",
           price_total: "599€",
           period: "6 meses",
@@ -526,7 +519,8 @@ export const translations = {
           cta: "Empezar Pack Basic",
         },
         top: {
-          badge: "Ahorra 295€",
+          badge: "Seguimiento Pro",
+          savings: "Ahorras 295€",
           name: "Pack Top",
           price_total: "899€",
           period: "6 meses",
@@ -542,7 +536,8 @@ export const translations = {
           cta: "Empezar Pack Top",
         },
         duo: {
-          badge: "Ahorra 399€ · Parejas ⭐",
+          badge: "Recomendado · Parejas",
+          savings: "Ahorras 399€",
           name: "Programa Dúo / Parejas",
           price_total: "1.399€",
           period: "6 meses (2 personas)",
@@ -670,7 +665,7 @@ export const translations = {
       },
     },
     faq: {
-      title: "❓ Preguntas frecuentes",
+      title: "Preguntas frecuentes",
       questions: [
         {
           q: "¿Necesito experiencia previa para empezar?",
@@ -723,17 +718,14 @@ export const translations = {
         {
           title: "Rutinas efectivas",
           desc: "Ejercicios y técnicas para maximizar tus resultados",
-          icon: "💪",
         },
         {
           title: "Tips de nutrición",
           desc: "Consejos prácticos para una alimentación saludable",
-          icon: "🥗",
         },
         {
           title: "Motivación diaria",
           desc: "Inspiración para mantener tu compromiso fitness",
-          icon: "🎯",
         },
       ],
       cta: "Seguir en Instagram",

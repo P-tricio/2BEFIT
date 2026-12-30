@@ -42,15 +42,16 @@ const LocalLandingPage = ({ cityKey }) => {
 
           <div className="flex flex-wrap justify-center gap-4">
             <button
+              type="button"
               onClick={handleWhatsAppClick}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold shadow-xl transition-all cursor-pointer"
+              className="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold shadow-xl transition-all cursor-pointer"
             >
               <MessageCircle size={20} />
               {copy.ctaPrimary}
             </button>
             <Link
               to="/#planes"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 transition-all"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 transition-all"
             >
               {copy.ctaSecondary}
               <ArrowRight size={18} />
@@ -88,7 +89,7 @@ const LocalLandingPage = ({ cityKey }) => {
           </div>
 
           {/* Cobertura por zonas */}
-          <div className="p-8 rounded-3xl bg-white border border-emerald-100 text-center shadow-sm">
+          <div className="p-7 sm:p-8 rounded-2xl bg-white border border-emerald-100 text-center shadow-sm">
             <h3 className="text-lg font-bold text-slate-900 mb-5">{copy.zonesTitle}</h3>
             <div className="flex flex-wrap justify-center gap-2.5">
               {copy.zones.map((zone) => (

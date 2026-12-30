@@ -53,7 +53,7 @@ const GoogleGlyph = () => (
   </svg>
 );
 
-const ReviewAvatar = ({ photoUri, initials, bgColor, className }) => {
+const ReviewAvatar = ({ photoUri, initials, bgColor, size = 56, className }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
@@ -65,6 +65,8 @@ const ReviewAvatar = ({ photoUri, initials, bgColor, className }) => {
       <img
         src={photoUri}
         alt={initials}
+        width={size}
+        height={size}
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setImgFailed(true)}
@@ -168,7 +170,7 @@ const Testimonials = () => {
   return (
     <section
       id="testimonios"
-      className="bg-slate-50/90 py-16 md:py-24 relative overflow-hidden border-b border-slate-100"
+      className="scroll-mt-20 bg-slate-50/90 py-16 md:py-24 relative overflow-hidden border-b border-slate-100"
     >
       <div className="max-w-5xl mx-auto px-6 lg:px-10 relative z-10">
         {/* Title & Google Trust Bar */}
@@ -192,11 +194,11 @@ const Testimonials = () => {
             {data.subtitle || "Historias reales de transformación y éxito con 2BEFIT"}
           </p>
 
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl sm:rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs sm:text-sm shadow-sm">
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs sm:text-sm shadow-sm">
             <span className="inline-flex items-center gap-2 font-bold text-slate-900">
               <GoogleGlyph />
               {formattedRating && googleState.userRatingCount ? (
-                <span>
+                <span className="tabular-nums">
                   {formattedRating} ★ · {googleState.userRatingCount}{" "}
                   {data.reviews_word || "reseñas"}
                 </span>
@@ -212,7 +214,7 @@ const Testimonials = () => {
                 href={googleState.placeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#1b4332] hover:text-[#2d6a4f] hover:underline"
+                className="inline-flex items-center gap-1 py-1.5 font-semibold text-[#1b4332] hover:text-[#2d6a4f] hover:underline"
               >
                 {data.view_on_google || "Ver en Google"}
                 <ExternalLink size={13} />
@@ -224,7 +226,7 @@ const Testimonials = () => {
                 href={googleState.reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-slate-600 hover:text-slate-950 hover:underline"
+                className="py-1.5 font-medium text-slate-600 hover:text-slate-950 hover:underline"
               >
                 {data.leave_review || "Dejar reseña"}
               </a>
@@ -235,7 +237,7 @@ const Testimonials = () => {
         {/* Single Editorial Review Card */}
         {currentItem && (
           <div className="max-w-3xl mx-auto">
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.1)] p-7 sm:p-10 md:p-12">
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.1)] p-6 sm:p-10 md:p-12">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${isLiveGoogle ? "g" : "f"}-${safeActive}`}
@@ -271,6 +273,7 @@ const Testimonials = () => {
                         photoUri={currentItem.photoUri}
                         initials={currentInitials}
                         bgColor={currentPalette.bg}
+                        size={56}
                         className="w-12 h-12 sm:w-14 sm:h-14 text-base ring-2 ring-emerald-500/15 shadow-sm flex-shrink-0"
                       />
                       <div className="min-w-0">
@@ -292,7 +295,7 @@ const Testimonials = () => {
                         type="button"
                         onClick={prev}
                         aria-label="Anterior testimonio"
-                        className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#2d6a4f] hover:text-[#2d6a4f] hover:bg-emerald-50 transition-colors"
+                        className="w-11 h-11 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#2d6a4f] hover:text-[#2d6a4f] hover:bg-emerald-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f]"
                       >
                         <ChevronLeft size={18} />
                       </button>
@@ -300,7 +303,7 @@ const Testimonials = () => {
                         type="button"
                         onClick={next}
                         aria-label="Siguiente testimonio"
-                        className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#2d6a4f] hover:text-[#2d6a4f] hover:bg-emerald-50 transition-colors"
+                        className="w-11 h-11 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#2d6a4f] hover:text-[#2d6a4f] hover:bg-emerald-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f]"
                       >
                         <ChevronRight size={18} />
                       </button>
@@ -321,7 +324,8 @@ const Testimonials = () => {
                     type="button"
                     onClick={() => setActive(i)}
                     aria-label={item.cite}
-                    className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold border transition-all ${
+                    aria-pressed={selected}
+                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 min-h-[44px] py-1.5 text-xs font-semibold border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] ${
                       selected
                         ? "bg-[#1b4332] border-[#1b4332] text-white shadow-sm"
                         : "bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:text-[#1b4332]"
@@ -331,6 +335,7 @@ const Testimonials = () => {
                       photoUri={item.photoUri}
                       initials={getInitials(item.cite)}
                       bgColor={palette.bg}
+                      size={20}
                       className="w-5 h-5 text-[10px] flex-shrink-0"
                     />
                     <span>{getShortName(item.cite)}</span>

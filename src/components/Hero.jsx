@@ -25,7 +25,7 @@ const Hero = () => {
       {/* Background glow behind phone */}
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-emerald-500/20 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center justify-between lg:min-h-screen pt-20 md:pt-28 pb-16 md:pb-24 gap-12 lg:gap-0">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 flex flex-col lg:flex-row items-center justify-between lg:min-h-screen pt-20 md:pt-28 pb-16 md:pb-24 gap-12 lg:gap-0">
         
         {/* ── Left Content: Copy + CTAs ─────────────────────────────────── */}
         <div className="flex-1 max-w-2xl text-center lg:text-left">
@@ -60,31 +60,31 @@ const Hero = () => {
                 "Planes personalizados, seguimiento experto y la motivación que necesitas para alcanzar tus metas."}
             </p>
 
-            <div className="flex flex-wrap justify-center lg:justify-start gap-6 mt-8">
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3.5 sm:gap-4 mt-8">
               <a
                 href="#planes"
-                className="px-10 py-6 bg-emerald-500 hover:bg-emerald-400 text-[#0a2118] font-bold rounded-2xl shadow-xl shadow-emerald-500/30 transition-all duration-300 hover:scale-105 active:scale-95"
+                className="px-7 sm:px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-[#0a2118] font-bold rounded-xl shadow-xl shadow-emerald-500/25 transition-all duration-300 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
               >
                 {t("hero.cta_start") || "Empezar transformación"}
               </a>
               <a
                 href="#testimonios"
-                className="px-10 py-6 bg-white/5 hover:bg-white/10 text-white font-bold rounded-2xl border border-white/10 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
+                className="px-7 sm:px-8 py-4 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl border border-white/15 backdrop-blur-md transition-all duration-300 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
               >
                 {t("hero.cta_testimonials") || "Ver testimonios"}
               </a>
             </div>
 
             {/* Floating stats */}
-            <div className="flex justify-center lg:justify-start gap-14 mt-16 pt-10 border-t border-white/10 text-white/80">
+            <div className="flex justify-center lg:justify-start gap-8 sm:gap-14 mt-12 pt-8 border-t border-white/10 text-white/80">
               {[
                 { val: "200+", label: t("hero.stat_clients") || "Clientes" },
                 { val: "+9", label: t("hero.stat_success") || "Años Experiencia" },
                 { val: "ES / EN", label: t("hero.stat_support") || "Online & Costa del Sol" },
               ].map((s) => (
                 <div key={s.label}>
-                  <div className="text-white font-black text-3xl mb-1">{s.val}</div>
-                  <div className="text-slate-500 text-[10px] uppercase tracking-widest font-bold">
+                  <div className="text-white font-black text-3xl mb-1 tabular-nums">{s.val}</div>
+                  <div className="text-slate-400 text-[10px] uppercase tracking-widest font-bold">
                     {s.label}
                   </div>
                 </div>
@@ -95,7 +95,7 @@ const Hero = () => {
 
         {/* ── Right Content: App Screens Composition ──────────────── */}
         <motion.div
-          className="w-full lg:flex-1 flex justify-center lg:justify-end pr-0 lg:pr-8 relative h-[400px] md:h-[500px] lg:h-[700px]"
+          className="w-full lg:flex-1 flex justify-center lg:justify-end pr-0 lg:pr-8 relative h-[380px] md:h-[500px] lg:h-[700px]"
           style={{ perspective: 1200 }}
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -103,44 +103,54 @@ const Hero = () => {
         >
           {/* Background screen (Plan Diario) */}
           <motion.div
-            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10"
+            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 -ml-12 sm:-ml-20"
             style={{
               y: screen1Y,
               scale: screenScale,
-              x: -80,
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
             <div className="relative">
-              <img
-                src="/assets/app-screen-1.png"
-                alt="Plan Diario"
-                className="w-64 md:w-80 h-auto drop-shadow-[0_30px_80px_rgba(0,0,0,0.4)] rounded-[2.5rem]"
-                loading="eager"
-              />
+              <picture>
+                <source srcSet="/assets/app-screen-1.webp" type="image/webp" />
+                <img
+                  src="/assets/app-screen-1.png"
+                  alt="Plan Diario"
+                  width={720}
+                  height={1558}
+                  fetchPriority="high"
+                  className="w-48 sm:w-64 md:w-80 h-auto drop-shadow-[0_30px_80px_rgba(0,0,0,0.4)] rounded-[2.5rem]"
+                  loading="eager"
+                />
+              </picture>
             </div>
           </motion.div>
 
           {/* Foreground screen (Sesión Completada) */}
           <motion.div
-            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20"
+            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 ml-10 sm:ml-16"
             style={{
               y: screen2Y,
               scale: screenScale,
-              x: 60,
             }}
             whileHover={{ scale: 1.1 }}
             transition={{ duration: 0.5 }}
           >
             <div className="relative">
-              <img
-                src="/assets/app-screen-2.png"
-                alt="Sesión Completada"
-                className="w-72 md:w-96 h-auto drop-shadow-[0_40px_120px_rgba(0,0,0,0.5)] rounded-[2.5rem]"
-                loading="eager"
-              />
+              <picture>
+                <source srcSet="/assets/app-screen-2.webp" type="image/webp" />
+                <img
+                  src="/assets/app-screen-2.png"
+                  alt="Sesión Completada"
+                  width={591}
+                  height={1280}
+                  fetchPriority="high"
+                  className="w-52 sm:w-72 md:w-96 h-auto drop-shadow-[0_40px_120px_rgba(0,0,0,0.5)] rounded-[2.5rem]"
+                  loading="eager"
+                />
+              </picture>
             </div>
           </motion.div>
 

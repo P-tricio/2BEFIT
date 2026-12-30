@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import Header from "./components/Header";
 import Home from "./components/Home";
 import InPersonTraining from "./components/InPersonTraining";
@@ -80,7 +81,7 @@ function App() {
   }, [location.pathname, lang]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Header />
       <main>
         <Routes>
@@ -96,7 +97,7 @@ function App() {
       </main>
       <FloatingWhatsApp />
       <Footer />
-    </>
+    </MotionConfig>
   );
 }
 

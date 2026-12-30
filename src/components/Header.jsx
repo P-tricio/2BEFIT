@@ -48,8 +48,19 @@ const Header = () => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16 relative">
         {/* Logo */}
-        <button onClick={handleLogoClick} className="flex-shrink-0 hover:opacity-80 transition-opacity">
-          <img src="/assets/logo.png" alt="2BEFIT" className="h-7 object-contain" />
+        <button
+          type="button"
+          onClick={handleLogoClick}
+          aria-label="2BEFIT — Ir al inicio"
+          className="flex-shrink-0 min-h-[44px] inline-flex items-center hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg"
+        >
+          <img
+            src="/assets/logo.png"
+            alt="2BEFIT"
+            width={333}
+            height={149}
+            className="h-7 w-auto object-contain"
+          />
         </button>
 
         {/* Desktop nav — centered */}
@@ -67,7 +78,7 @@ const Header = () => {
               key={item.href}
               href={item.href}
               whileHover={{ color: scrolled ? "#2d6a4f" : "#ffffff" }}
-              className={`whitespace-nowrap text-sm font-medium transition-colors duration-150 ${
+              className={`whitespace-nowrap text-sm font-medium py-2.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded ${
                 scrolled ? "text-slate-700 hover:text-[#2d6a4f]" : "text-white hover:text-white/80"
               }`}
             >
@@ -81,18 +92,20 @@ const Header = () => {
           <LanguageSwitcher scrolled={scrolled} />
           <motion.a
             href={getLink("#contacto")}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="hidden lg:inline-flex items-center text-sm font-semibold text-white bg-gradient-to-r from-[#2d6a4f] to-emerald-500 hover:from-[#1b4332] hover:to-[#2d6a4f] rounded-full px-6 py-2.5 transition-all duration-200 shadow-md hover:shadow-lg"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="hidden lg:inline-flex items-center text-sm font-semibold text-white bg-gradient-to-r from-[#2d6a4f] to-emerald-500 hover:from-[#1b4332] hover:to-[#2d6a4f] rounded-xl px-5 py-2.5 transition-all duration-200 shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 whitespace-nowrap"
           >
             {t("nav.start_now") || "Empezar ahora"}
           </motion.a>
           <button
-            className={`lg:hidden p-1.5 transition-colors ${
+            type="button"
+            className={`lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
               scrolled ? "text-slate-600 hover:text-[#2d6a4f]" : "text-white hover:text-white/80"
             }`}
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Menú"
+            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -134,7 +147,7 @@ const Header = () => {
               onClick={close}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="mt-3 text-center font-semibold text-white bg-gradient-to-r from-[#2d6a4f] to-emerald-500 hover:from-[#1b4332] hover:to-[#2d6a4f] py-3 rounded-full transition-all"
+              className="mt-3 text-center font-semibold text-white bg-gradient-to-r from-[#2d6a4f] to-emerald-500 hover:from-[#1b4332] hover:to-[#2d6a4f] py-3 rounded-xl transition-all"
             >
               {t("nav.start_now") || "Empezar ahora"}
             </motion.a>

@@ -9,13 +9,13 @@ const Benefits = () => {
   const data = t("benefits");
 
   return (
-    <section id="beneficios" className="py-16 md:py-24 bg-white border-t border-slate-100">
+    <section id="beneficios" className="scroll-mt-20 py-16 md:py-24 bg-white border-t border-slate-100">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-14">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             className="text-3xl md:text-4xl font-black text-slate-900 mb-4"
           >
             {data.header || "Nuestros Beneficios Clave"}
@@ -39,20 +39,20 @@ const Benefits = () => {
                 key={i}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="group flex flex-col items-center text-center p-7 rounded-2xl bg-white border border-slate-100 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+                className="group flex flex-col items-center text-center p-7 rounded-2xl bg-white border border-slate-200/80 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden"
               >
                 {/* Glowy background on hover */}
                 <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/0 to-emerald-50/0 group-hover:from-emerald-50/50 group-hover:to-emerald-50/20 transition-all duration-300 pointer-events-none" />
 
                 {/* Icon container */}
                 <motion.div
-                  className={`w-16 h-16 rounded-2xl ${color.bg} flex items-center justify-center mb-5 relative z-10 group-hover:scale-110 transition-transform duration-300`}
+                  className={`w-14 h-14 rounded-xl ${color.bg} flex items-center justify-center mb-5 relative z-10 group-hover:scale-110 transition-transform duration-300`}
                   whileHover={{ rotate: 5 }}
                 >
-                  <Icon size={28} className={color.text} strokeWidth={1.6} />
+                  <Icon size={26} className={color.text} strokeWidth={1.6} />
                 </motion.div>
 
                 {/* Content */}

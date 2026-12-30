@@ -7,7 +7,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-b from-slate-900 to-slate-950 py-32 md:py-40 border-t border-slate-700/50 relative overflow-hidden">
+    <footer className="bg-gradient-to-b from-slate-900 to-slate-950 py-20 md:py-24 border-t border-slate-700/50 relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
 
@@ -15,21 +15,23 @@ const Footer = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col lg:flex-row items-center justify-between gap-12 pb-12 border-b border-slate-700/30"
+          viewport={{ once: true, amount: "some" }}
+          className="flex flex-col lg:flex-row items-center justify-between gap-10 pb-12 border-b border-slate-700/30"
         >
           {/* Logo & tagline */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ delay: 0.1 }}
             className="flex flex-col items-center lg:items-start gap-4"
           >
             <img
               src="/assets/logo.png"
               alt="2BEFIT"
-              className="h-10 object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
+              width={333}
+              height={149}
+              className="h-10 w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
             />
             <p className="text-slate-400 text-sm max-w-xs text-center lg:text-left leading-relaxed">
               {t("footer.tagline") || "Transformando vidas a través del fitness y el compromiso personal"}
@@ -43,9 +45,9 @@ const Footer = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ delay: 0.2 }}
-            className="flex flex-wrap justify-center gap-8"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-3"
           >
             {[
               { href: "/#planes", label: t("footer.plans") },
@@ -56,26 +58,26 @@ const Footer = () => {
                 key={i}
                 href={link.href}
                 whileHover={{ color: "#10b981" }}
-                className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors"
+                className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors whitespace-nowrap"
               >
                 {link.label}
               </motion.a>
             ))}
             <Link
               to="/entrenamiento-presencial"
-              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors"
+              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors whitespace-nowrap"
             >
               {t("nav.in_person") || "Presencial Costa del Sol"}
             </Link>
             <Link
               to="/entrenador-personal-marbella"
-              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors"
+              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors whitespace-nowrap"
             >
               Marbella
             </Link>
             <Link
               to="/entrenador-personal-estepona"
-              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors"
+              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors whitespace-nowrap"
             >
               Estepona
             </Link>

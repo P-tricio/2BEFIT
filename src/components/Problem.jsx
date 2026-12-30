@@ -26,7 +26,7 @@ const Problem = () => {
   const data = t("problem");
 
   return (
-    <section id="problema" className="bg-gradient-to-b from-white to-slate-50 py-16 md:py-24 relative overflow-hidden">
+    <section id="problema" className="scroll-mt-20 bg-gradient-to-b from-white to-slate-50 py-16 md:py-24 relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
 
@@ -35,7 +35,7 @@ const Problem = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           className="text-center mb-16"
         >
           <h2
@@ -58,20 +58,20 @@ const Problem = () => {
               key={i}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ y: -8 }}
-              className="group flex flex-col items-center text-center p-8 rounded-2xl border-2 border-slate-100 bg-white hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+              className="group flex flex-col items-center text-center p-7 sm:p-8 rounded-2xl border border-slate-200 bg-white hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden"
             >
               {/* Glow background on hover */}
               <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/0 to-emerald-50/0 group-hover:from-emerald-50/40 group-hover:to-emerald-50/10 transition-all duration-300 pointer-events-none" />
 
-              {/* Icon circle — with better styling */}
+              {/* Icon box */}
               <motion.div
-                className="w-16 h-16 rounded-2xl bg-emerald-50 text-[#2d6a4f] flex items-center justify-center mb-6 relative z-10 group-hover:bg-emerald-100 transition-all duration-300"
-                whileHover={{ scale: 1.1, rotate: 5 }}
+                className="w-14 h-14 rounded-xl bg-emerald-50 text-[#2d6a4f] flex items-center justify-center mb-6 relative z-10 group-hover:bg-emerald-100 transition-all duration-300"
+                whileHover={{ scale: 1.08, rotate: 4 }}
               >
-                <div className="w-7 h-7">{icons[i % icons.length]}</div>
+                <div className="w-6 h-6">{icons[i % icons.length]}</div>
               </motion.div>
 
               {/* Content */}

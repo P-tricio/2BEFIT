@@ -1,234 +1,295 @@
 import { useTranslation } from "../i18n/LanguageProvider";
 import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Bell,
+  ChevronDown,
+  Grid3X3,
+  Link2,
+  MoreHorizontal,
+  Star,
+  UserPlus,
+  Users,
+  Utensils,
+} from "lucide-react";
 
 const Instagram = () => {
   const { t } = useTranslation();
   const data = t("instagram");
 
-  // Real Instagram posts from @2befit.online feed
   const feedPosts = [
     {
-      title: "Obstáculos a la\nhora de comer sano",
-      image: "bg-gradient-to-br from-amber-200 to-amber-300",
+      title: "Comer sano sin rigidez",
+      accent: "from-[#1b4332] to-[#2d6a4f]",
     },
     {
-      title: "y deseamos feliz\nNavidad",
-      image: "bg-gradient-to-br from-orange-200 to-amber-200",
+      title: "Hábitos reales en fiestas",
+      accent: "from-slate-800 to-slate-700",
     },
     {
-      title: "Entrenamiento &\nAnsiedad",
-      image: "bg-gradient-to-br from-emerald-200 to-teal-200",
+      title: "Entreno y gestión de estrés",
+      accent: "from-[#14532d] to-[#1b4332]",
     },
     {
-      title: "¿Tu dieta no\nfunciona?",
-      image: "bg-gradient-to-br from-blue-200 to-cyan-200",
+      title: "¿Por qué falla tu dieta?",
+      accent: "from-slate-900 to-slate-800",
     },
     {
-      title: "BRUTALES de\nazúcar",
-      image: "bg-gradient-to-br from-yellow-200 to-amber-200",
+      title: "Control de azúcar diario",
+      accent: "from-[#1e3a2f] to-[#2d6a4f]",
     },
     {
-      title: "Hoy es domingo\ny quizás estés",
-      image: "bg-gradient-to-br from-slate-300 to-slate-200",
+      title: "Planifica tu semana",
+      accent: "from-slate-700 to-slate-900",
     },
     {
-      title: "errores comunes\nal entrenar",
-      image: "bg-gradient-to-br from-green-200 to-emerald-200",
+      title: "Errores comunes al entrenar",
+      accent: "from-[#1b4332] to-[#0f2818]",
     },
     {
-      title: "Cardio, ¿antes o\ndespués?",
-      image: "bg-gradient-to-br from-blue-200 to-slate-200",
+      title: "Cardio: ¿antes o después?",
+      accent: "from-slate-800 to-[#1b4332]",
     },
     {
-      title: "La importancia\nde la proteína",
-      image: "bg-gradient-to-br from-orange-200 to-rose-200",
+      title: "Proteína y saciedad",
+      accent: "from-[#2d6a4f] to-[#1b4332]",
     },
   ];
 
-  return (
-    <section id="instagram" className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-500/5 blur-3xl rounded-full pointer-events-none" />
+  const highlights = [
+    { label: "Reviews", Icon: Star },
+    { label: "Familia", Icon: Users },
+    { label: "Menús", Icon: Utensils },
+  ];
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+  return (
+    <section
+      id="instagram"
+      className="scroll-mt-20 py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden"
+    >
+      {/* Subtle ambient glow matching brand emerald */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
         >
-          {/* Left: Content */}
+          {/* Left: Content + Clean Brand CTA */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ delay: 0.1 }}
-            className="flex flex-col gap-8"
+            className="flex flex-col gap-7 text-center lg:text-left items-center lg:items-start"
           >
             <div>
-              <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-3">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#1b4332] text-[11px] font-bold uppercase tracking-widest mb-4">
+                {data.handle || "@2befit.online"}
+              </span>
+              <h2
+                className="text-3xl md:text-4xl font-black text-slate-900 mb-3"
+                style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
+              >
                 {data.title}
               </h2>
-              <p className="text-slate-600 text-base leading-relaxed">
+              <p className="text-slate-600 text-base leading-relaxed max-w-md mx-auto lg:mx-0">
                 {data.subtitle}
               </p>
             </div>
 
-            {/* CTA Button */}
+            {/* Refined CTA Button */}
             <motion.a
               href="https://instagram.com/2befit.online"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-emerald-500 hover:from-pink-600 hover:to-emerald-600 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl w-fit"
+              viewport={{ once: true, amount: "some" }}
+              transition={{ delay: 0.2 }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="group inline-flex items-center justify-center gap-3 bg-[#1b4332] hover:bg-[#143326] text-white font-semibold px-7 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-emerald-950/15 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] focus-visible:ring-offset-2"
             >
               <svg
-                width="20"
-                height="20"
+                width="19"
+                height="19"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="text-emerald-300 flex-shrink-0"
+                aria-hidden="true"
               >
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <circle cx="17.5" cy="6.5" r="1.5" />
               </svg>
-              {data.cta || "Síguenos en Instagram"}
+              <span>{data.cta || "Seguir en Instagram"}</span>
+              <ArrowUpRight
+                size={17}
+                className="text-emerald-300/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
             </motion.a>
           </motion.div>
 
-          {/* Right: iPhone Mockup */}
+          {/* Right: Refined iPhone Mockup */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ delay: 0.2 }}
             className="flex justify-center"
           >
-            <div className="relative w-full max-w-sm mx-auto">
-              {/* iPhone Body - Dark frame */}
-              <div className="relative aspect-[9/19.5] bg-gradient-to-b from-gray-800 via-gray-900 to-gray-950 rounded-[3rem] p-3 shadow-2xl border-8 border-gray-900">
-                {/* Notch */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-gray-950 rounded-b-3xl z-50" />
+            <div className="relative w-full max-w-[336px] sm:max-w-[360px] mx-auto">
+              {/* iPhone Bezel */}
+              <div className="relative bg-slate-950 rounded-[2.5rem] p-2.5 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)] ring-1 ring-slate-800">
+                {/* Dynamic Island */}
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-5 bg-slate-950 rounded-full z-40" />
 
-                {/* Screen Content */}
-                <div className="relative w-full h-full bg-white rounded-[2.5rem] overflow-hidden flex flex-col bg-gradient-to-b from-white to-gray-50">
-                  {/* Top Bar - Instagram Header */}
-                  <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between bg-white sticky top-0 z-20">
-                    <button className="text-2xl text-gray-700">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M15 19l-7-7 7-7" />
-                      </svg>
+                {/* Screen Surface */}
+                <div className="relative w-full bg-white rounded-[2rem] overflow-hidden flex flex-col">
+                  {/* Top Bar */}
+                  <div className="px-4 pt-9 pb-2.5 border-b border-slate-100 flex items-center justify-between bg-white">
+                    <button
+                      type="button"
+                      aria-label="Volver"
+                      className="p-1 text-slate-700 hover:text-slate-950"
+                    >
+                      <ArrowLeft size={18} />
                     </button>
-                    <h1 className="font-bold text-slate-900 text-lg">2befit.online</h1>
-                    <div className="flex gap-2">
-                      <button className="text-gray-500 text-xl">🔔</button>
-                      <button className="text-gray-500 text-xl">•••</button>
+                    <p className="font-bold text-slate-900 text-sm tracking-tight">2befit.online</p>
+                    <div className="flex items-center gap-2.5 text-slate-700">
+                      <button type="button" aria-label="Notificaciones" className="p-1">
+                        <Bell size={17} />
+                      </button>
+                      <button type="button" aria-label="Más opciones" className="p-1">
+                        <MoreHorizontal size={17} />
+                      </button>
                     </div>
                   </div>
 
                   {/* Profile Section */}
-                  <div className="px-4 py-4 bg-white border-b border-gray-200">
-                    {/* Avatar and Stats */}
-                    <div className="flex items-start gap-4 mb-4">
-                      <img src="/assets/favicon.png" alt="2BEFIT" className="w-20 h-20 rounded-full object-cover flex-shrink-0 border-2 border-emerald-500" />
-                      <div className="flex-1">
-                        <h2 className="font-bold text-slate-900 mb-3">2BEFIT</h2>
-                        <div className="flex justify-between text-center">
-                          <div>
-                            <div className="font-bold text-slate-900 text-sm">96</div>
-                            <div className="text-xs text-slate-600">publicaciones</div>
-                          </div>
-                          <div>
-                            <div className="font-bold text-slate-900 text-sm">1.5K</div>
-                            <div className="text-xs text-slate-600">seguidores</div>
-                          </div>
-                          <div>
-                            <div className="font-bold text-slate-900 text-sm">795</div>
-                            <div className="text-xs text-slate-600">seguidos</div>
-                          </div>
+                  <div className="px-4 pt-4 pb-3 bg-white border-b border-slate-100">
+                    <div className="flex items-center gap-4 mb-3.5">
+                      <img
+                        src="/assets/favicon.png"
+                        alt="2BEFIT"
+                        width={64}
+                        height={64}
+                        className="w-16 h-16 rounded-full object-cover flex-shrink-0 ring-2 ring-[#2d6a4f] ring-offset-2"
+                      />
+                      <div className="flex-1 min-w-0 grid grid-cols-3 gap-1 text-center">
+                        <div>
+                          <div className="font-bold text-slate-900 text-sm tabular-nums">96</div>
+                          <div className="text-[11px] text-slate-500 truncate">posts</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-slate-900 text-sm tabular-nums">1.5K</div>
+                          <div className="text-[11px] text-slate-500 truncate">seguidores</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-slate-900 text-sm tabular-nums">795</div>
+                          <div className="text-[11px] text-slate-500 truncate">seguidos</div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Bio */}
-                    <div className="mb-3">
-                      <p className="text-sm font-semibold text-slate-900 mb-1">👥 Patricio y Cristina 👩</p>
-                      <p className="text-xs text-slate-700 leading-snug mb-2">La solución para optimizar salud y físico en pareja 💪</p>
-                      <p className="text-xs text-slate-600 mb-2">Resultados mediante un método lógico y científico.</p>
-                      <p className="text-xs text-blue-600 font-semibold mb-2">🔗 linktr.ee/2befit.online</p>
-                      <p className="text-xs text-slate-700">@️ 2befit.online</p>
+                    {/* Bio (No emojis, crisp spacing) */}
+                    <div className="mb-3.5 space-y-1">
+                      <p className="text-xs font-bold text-slate-900">2BEFIT · Patricio y Cristina</p>
+                      <p className="text-xs text-slate-600 leading-snug">
+                        Entrenamiento y nutrición online o presencial en Costa del Sol.
+                      </p>
+                      <p className="text-xs text-slate-500 leading-snug">
+                        Método lógico y sostenible para tu salud y físico.
+                      </p>
+                      <a
+                        href="https://instagram.com/2befit.online"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-[#1b4332] font-semibold hover:underline pt-0.5"
+                      >
+                        <Link2 size={12} />
+                        <span>linktr.ee/2befit.online</span>
+                      </a>
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex gap-2 mb-4">
-                      <button className="flex-1 px-3 py-2 bg-gray-100 text-slate-900 font-semibold text-xs rounded-lg hover:bg-gray-200 transition">
-                        Siguiendo ▼
-                      </button>
-                      <button className="flex-1 px-3 py-2 bg-gray-100 text-slate-900 font-semibold text-xs rounded-lg hover:bg-gray-200 transition">
+                    <div className="flex gap-1.5 mb-4">
+                      <span className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 bg-slate-100 text-slate-900 font-semibold text-xs rounded-lg whitespace-nowrap">
+                        <span>Siguiendo</span>
+                        <ChevronDown size={13} />
+                      </span>
+                      <a
+                        href="https://instagram.com/2befit.online"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs rounded-lg whitespace-nowrap transition-colors"
+                      >
                         Mensaje
-                      </button>
-                      <button className="px-3 py-2 bg-gray-100 text-slate-900 font-semibold text-xs rounded-lg hover:bg-gray-200 transition">
-                        +📧
-                      </button>
+                      </a>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex items-center justify-center px-2.5 py-1.5 bg-slate-100 text-slate-700 rounded-lg"
+                      >
+                        <UserPlus size={14} />
+                      </span>
                     </div>
 
                     {/* Highlights */}
-                    <div className="flex gap-3 justify-start">
-                      {["Reviews", "Familia", "Menús"].map((highlight, i) => (
-                        <div key={i} className="flex flex-col items-center gap-1">
-                          <div className="w-14 h-14 rounded-full bg-gray-300 border-2 border-gray-400 flex items-center justify-center">
-                            <span className="text-gray-600 text-lg">📸</span>
+                    <div className="flex gap-4 justify-start">
+                      {highlights.map(({ label, Icon }) => (
+                        <div key={label} className="flex flex-col items-center gap-1">
+                          <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-[#1b4332] flex items-center justify-center">
+                            <Icon size={17} strokeWidth={1.8} />
                           </div>
-                          <span className="text-xs text-slate-700 font-medium">{highlight}</span>
+                          <span className="text-[11px] text-slate-600 font-medium">{label}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Tabs */}
-                  <div className="px-4 py-3 bg-white border-b border-gray-200 flex gap-8">
-                    <button className="text-xs font-semibold text-slate-900 border-b-2 border-slate-900 pb-2 flex items-center gap-1">
-                      ⊞ Publicaciones
-                    </button>
+                  <div className="px-4 py-2 bg-white border-b border-slate-100 flex items-center justify-center">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 border-b-2 border-slate-900 pb-1.5">
+                      <Grid3X3 size={13} />
+                      <span>Publicaciones</span>
+                    </span>
                   </div>
 
                   {/* Posts Grid */}
-                  <div className="flex-1 overflow-y-auto bg-white">
-                    <div className="grid grid-cols-3 gap-1 p-1">
+                  <div className="bg-white p-1">
+                    <div className="grid grid-cols-3 gap-1">
                       {feedPosts.map((post, i) => (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, scale: 0.8 }}
+                        <motion.a
+                          key={post.title}
+                          href="https://instagram.com/2befit.online"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          initial={{ opacity: 0, scale: 0.92 }}
                           whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
+                          viewport={{ once: true, amount: "some" }}
                           transition={{ delay: i * 0.03 }}
-                          className={`${post.image} aspect-square rounded-sm cursor-pointer relative overflow-hidden group`}
+                          className={`bg-gradient-to-br ${post.accent} aspect-square rounded-sm relative overflow-hidden group flex items-center justify-center p-2`}
                         >
-                          {/* Text overlay */}
-                          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-all flex items-center justify-center p-2">
-                            <p className="text-white text-xs font-bold text-center leading-tight">
-                              {post.title}
-                            </p>
-                          </div>
-                        </motion.div>
+                          <p className="text-white/95 text-[10px] font-semibold text-center leading-snug group-hover:scale-105 transition-transform">
+                            {post.title}
+                          </p>
+                        </motion.a>
                       ))}
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Phone shadow/glow */}
-              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pink-400/20 to-emerald-400/20 blur-3xl rounded-[3rem]" />
+              {/* Subtle emerald shadow glow */}
+              <div className="absolute inset-4 -z-10 bg-emerald-500/15 blur-3xl rounded-full" />
             </div>
           </motion.div>
         </motion.div>

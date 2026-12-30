@@ -25,3 +25,15 @@ body {
   width: 100%;
   font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-float,
+  .animate-float-delayed,
+  .animate-gradient-slide,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

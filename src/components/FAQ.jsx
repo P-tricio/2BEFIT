@@ -9,7 +9,7 @@ const FAQ = () => {
   const faq = t("faq");
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
+    <section id="faq" className="scroll-mt-20 py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
 
@@ -17,7 +17,7 @@ const FAQ = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: "some" }}
           className="text-center mb-16"
         >
           <h2
@@ -42,17 +42,19 @@ const FAQ = () => {
                 key={index}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ delay: index * 0.06 }}
-                className={`overflow-hidden transition-all duration-300 rounded-lg ${
+                className={`overflow-hidden transition-all duration-300 rounded-xl border ${
                   isActive
-                    ? "border-b-2 border-[#2d6a4f] bg-white"
-                    : "border-b border-slate-200 bg-white hover:bg-slate-50"
+                    ? "border-[#2d6a4f] bg-white shadow-sm"
+                    : "border-slate-200/80 bg-white hover:bg-slate-50"
                 }`}
               >
                 <motion.button
+                  type="button"
+                  aria-expanded={isActive}
                   onClick={() => setOpenIndex(isActive ? null : index)}
-                  className="w-full flex justify-between items-center px-6 py-4 text-left cursor-pointer group"
+                  className="w-full flex justify-between items-center px-6 py-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] focus-visible:ring-inset rounded-xl"
                   whileHover={{ paddingLeft: 24 }}
                   transition={{ duration: 0.2 }}
                 >

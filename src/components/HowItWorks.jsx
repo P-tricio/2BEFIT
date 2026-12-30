@@ -10,7 +10,7 @@ const HowItWorks = () => {
   return (
     <section
       id="como-funciona"
-      className="py-16 md:py-24 bg-[#0c231a] text-white relative overflow-hidden border-y border-emerald-900/50"
+      className="scroll-mt-20 py-16 md:py-24 bg-[#0c231a] text-white relative overflow-hidden border-y border-emerald-900/50"
     >
       {/* Subtle depth glow */}
       <div className="absolute -top-24 right-0 w-[28rem] h-[28rem] bg-emerald-500/10 blur-3xl rounded-full pointer-events-none" />
@@ -84,7 +84,7 @@ const HowItWorks = () => {
             href="#contacto"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-[#071912] font-bold px-9 py-4 rounded-full transition-colors duration-200 shadow-lg text-base"
+            className="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-[#071912] font-bold px-8 py-4 rounded-xl transition-colors duration-200 shadow-lg text-base"
           >
             <span>{data.cta || "Empieza Ahora"}</span>
             <ArrowRight size={18} />

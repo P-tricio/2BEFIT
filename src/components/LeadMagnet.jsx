@@ -174,7 +174,7 @@ const LeadMagnet = () => {
     <section
       ref={sectionRef}
       id="guia-gratuita"
-      className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden"
+      className="scroll-mt-20 py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-10">
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -208,7 +208,7 @@ const LeadMagnet = () => {
                     setSelectedGuide(key);
                     if (key === "pareja") setTargetType("pareja");
                   }}
-                  className={`text-left rounded-2xl p-6 border-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] flex items-start gap-5 cursor-pointer ${
+                  className={`text-left rounded-2xl p-6 border-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] flex items-start gap-5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] ${
                     isActive
                       ? "bg-white border-emerald-500 shadow-lg shadow-emerald-500/10"
                       : "bg-white/75 border-slate-200 hover:border-emerald-300"
@@ -246,7 +246,7 @@ const LeadMagnet = () => {
 
           {/* Right: Interactive Form / Unlocked PDF Card */}
           <div className="lg:col-span-5">
-            <div className="h-full bg-gradient-to-br from-[#1b4332] to-[#0a2118] text-white rounded-3xl p-8 md:p-9 shadow-2xl border border-emerald-500/20 flex flex-col justify-between">
+            <div className="h-full bg-gradient-to-br from-[#1b4332] to-[#0a2118] text-white rounded-2xl p-6 sm:p-8 md:p-9 shadow-2xl border border-emerald-500/20 flex flex-col justify-between">
               {unlockedGuide ? (
                 <div className="flex flex-col h-full justify-between gap-6">
                   <div>
@@ -302,7 +302,7 @@ const LeadMagnet = () => {
                     <button
                       type="button"
                       onClick={() => setUnlockedGuide(null)}
-                      className="w-full mt-3 text-xs text-emerald-300/80 hover:text-white underline"
+                      className="w-full mt-3 min-h-[44px] text-xs text-emerald-300/80 hover:text-white underline"
                     >
                       {data.unlocked.change_cta}
                     </button>
@@ -337,7 +337,7 @@ const LeadMagnet = () => {
                           type="button"
                           aria-pressed={targetType === opt.id}
                           onClick={() => setTargetType(opt.id)}
-                          className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${
+                          className={`min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 ${
                             targetType === opt.id
                               ? "bg-emerald-500 text-[#0a2118] border-emerald-400"
                               : "bg-white/5 text-white/85 border-white/15 hover:bg-white/10"
@@ -361,7 +361,7 @@ const LeadMagnet = () => {
                       id="lead-goal"
                       value={mainGoal}
                       onChange={(e) => setMainGoal(e.target.value)}
-                      className="w-full rounded-xl bg-[#0e291e] border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-xl bg-[#0e291e] border border-white/20 px-4 py-3 text-base md:text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:border-emerald-400"
                     >
                       {Object.entries(data.goals).map(([gKey, gLabel]) => (
                         <option key={gKey} value={gKey} className="bg-[#0e291e] text-white">
@@ -385,7 +385,7 @@ const LeadMagnet = () => {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder={data.form.name_placeholder}
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-base md:text-sm text-white placeholder-white/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:border-emerald-400"
                     />
                   </div>
 
@@ -403,7 +403,7 @@ const LeadMagnet = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={data.form.email_placeholder}
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-base md:text-sm text-white placeholder-white/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:border-emerald-400"
                     />
                   </div>
 
@@ -420,7 +420,7 @@ const LeadMagnet = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+34 600 000 000"
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-base md:text-sm text-white placeholder-white/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:border-emerald-400"
                     />
                   </div>
 
@@ -433,7 +433,7 @@ const LeadMagnet = () => {
                           setPrivacyAccepted(e.target.checked);
                           if (e.target.checked) setErrorMsg("");
                         }}
-                        className="mt-0.5 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-400"
+                        className="mt-0.5 w-4 h-4 text-base rounded border-white/30 bg-white/10 text-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400"
                       />
                       <span className="leading-relaxed">
                         {lang === "en" ? (
@@ -460,7 +460,7 @@ const LeadMagnet = () => {
                         type="checkbox"
                         checked={marketingConsent}
                         onChange={(e) => setMarketingConsent(e.target.checked)}
-                        className="mt-0.5 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-400"
+                        className="mt-0.5 w-4 h-4 text-base rounded border-white/30 bg-white/10 text-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-400"
                       />
                       <span className="leading-relaxed text-emerald-100/70">
                         {lang === "en"
@@ -471,7 +471,10 @@ const LeadMagnet = () => {
                   </div>
 
                   {errorMsg && (
-                    <p className="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2">
+                    <p
+                      role="alert"
+                      className="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2"
+                    >
                       {errorMsg}
                     </p>
                   )}
