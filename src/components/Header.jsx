@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
+// eslint-disable-next-line no-unused-vars -- Used as JSX namespace (<motion.*>)
+import { motion } from "framer-motion";
 import { useTranslation } from "../i18n/LanguageProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const Header = () => {
@@ -19,7 +21,6 @@ const Header = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
     };
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -28,123 +29,117 @@ const Header = () => {
 
   const handleLogoClick = (e) => {
     e.preventDefault();
-    if (!isHome) {
-      window.location.href = "/";
-      return;
-    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     close();
   };
 
-  const navItems = [
-    { label: t("nav.why_us"), href: getLink("#problema") },
-    { label: t("nav.how_it_works"), href: getLink("#como-funciona") },
-    { label: t("nav.testimonials"), href: getLink("#testimonios") },
-    { label: t("nav.plans"), href: getLink("#planes") },
-    { label: t("nav.in_person"), href: getLink("#presencial") },
-    { label: t("nav.guides") || "Guías PDF", href: getLink("#guia-gratuita") },
-    { label: t("nav.faq"), href: getLink("#faq") },
-  ];
-
-  const solidHeader = scrolled || !isHome || mobileOpen;
-
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
-        solidHeader
-          ? "bg-[#fdfbf7]/95 backdrop-blur-md border-b border-[#171c19]/8 text-[#171c19]"
-          : "bg-transparent text-[#f7f4ee]"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-white/96 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
+      style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
     >
+      {/* Scroll progress */}
       <div
-        className="absolute bottom-0 left-0 h-[2px] bg-[#2d6a4f] transition-[width] duration-150"
+        className="absolute bottom-0 left-0 h-[2px] bg-[#2d6a4f] transition-all duration-100"
         style={{ width: `${progress}%` }}
       />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 flex items-center justify-between h-16 relative">
-        <button
-          type="button"
-          onClick={handleLogoClick}
-          aria-label="2BEFIT — Inicio"
-          className="flex-shrink-0 min-h-[44px] min-w-[44px] inline-flex items-center cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f]"
-        >
-          <img
-            src="/assets/logo.png"
-            alt="2BEFIT"
-            width={133}
-            height={60}
-            className={`h-7 w-auto object-contain transition-[filter] duration-200 ${
-              solidHeader ? "" : "brightness-0 invert"
-            }`}
-          />
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16 relative">
+        {/* Logo */}
+        <button onClick={handleLogoClick} className="flex-shrink-0 hover:opacity-80 transition-opacity">
+          <img src="/assets/logo.png" alt="2BEFIT" className="h-7 object-contain" />
         </button>
 
-        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-4 xl:gap-6">
-          {navItems.map((item) => (
-            <a
+        {/* Desktop nav — centered */}
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+          {[
+            { label: t("nav.why_us"), href: getLink("#problema") },
+            { label: t("nav.benefits"), href: getLink("#beneficios") },
+            { label: t("nav.how_it_works"), href: getLink("#como-funciona") },
+            { label: t("nav.testimonials"), href: getLink("#testimonios") },
+            { label: t("nav.plans"), href: getLink("#planes") },
+            { label: t("nav.in_person"), href: getLink("#presencial") },
+            { label: t("nav.faq"), href: getLink("#faq") },
+          ].map((item) => (
+            <motion.a
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap text-sm font-medium min-h-[44px] min-w-[44px] px-2.5 inline-flex items-center justify-center rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] ${
-                solidHeader
-                  ? "text-[#4a544e] hover:text-[#1b4332]"
-                  : "text-[#e3ebe6] hover:text-white"
+              whileHover={{ color: scrolled ? "#2d6a4f" : "#ffffff" }}
+              className={`whitespace-nowrap text-sm font-medium transition-colors duration-150 ${
+                scrolled ? "text-slate-700 hover:text-[#2d6a4f]" : "text-white hover:text-white/80"
               }`}
             >
               {item.label}
-            </a>
+            </motion.a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5 overflow-visible">
-          <LanguageSwitcher scrolled={solidHeader} />
-          <a
+        {/* Right side */}
+        <div className="flex items-center gap-4 overflow-visible">
+          <LanguageSwitcher scrolled={scrolled} />
+          <motion.a
             href={getLink("#contacto")}
-            className={`hidden lg:inline-flex items-center justify-center text-sm font-semibold rounded-lg px-4 min-h-[44px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
-              solidHeader
-                ? "bg-[#1b4332] hover:bg-[#132a1e] text-[#fdfbf7] focus-visible:ring-[#1b4332]"
-                : "bg-[#f7f4ee] hover:bg-[#efe9df] text-[#132a1e] focus-visible:ring-white"
-            }`}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="hidden lg:inline-flex items-center text-sm font-semibold text-white bg-gradient-to-r from-[#2d6a4f] to-emerald-500 hover:from-[#1b4332] hover:to-[#2d6a4f] rounded-full px-6 py-2.5 transition-all duration-200 shadow-md hover:shadow-lg"
           >
-            {t("nav.start_now")}
-          </a>
+            {t("nav.start_now") || "Empezar ahora"}
+          </motion.a>
           <button
-            type="button"
-            className={`lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] ${
-              solidHeader
-                ? "text-[#171c19] hover:bg-[#efe9df]"
-                : "text-white hover:bg-white/10"
+            className={`lg:hidden p-1.5 transition-colors ${
+              scrolled ? "text-slate-600 hover:text-[#2d6a4f]" : "text-white hover:text-white/80"
             }`}
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={mobileOpen}
+            aria-label="Menú"
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
+      {/* Mobile dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#fdfbf7] border-t border-[#171c19]/10 shadow-lg">
-          <div className="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1">
-            {navItems.map((item) => (
-              <a
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.2 }}
+          className="lg:hidden bg-white border-t border-slate-100 shadow-lg"
+        >
+          <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-3">
+            {[
+              { label: t("nav.why_us"), href: getLink("#problema") },
+              { label: t("nav.benefits"), href: getLink("#beneficios") },
+              { label: t("nav.how_it_works"), href: getLink("#como-funciona") },
+              { label: t("nav.testimonials"), href: getLink("#testimonios") },
+              { label: t("nav.plans"), href: getLink("#planes") },
+              { label: t("nav.in_person"), href: getLink("#presencial") },
+              { label: t("nav.faq"), href: getLink("#faq") },
+              { label: t("nav.instagram"), href: getLink("#instagram") },
+            ].map((item) => (
+              <motion.a
                 key={item.href}
                 href={item.href}
                 onClick={close}
-                className="text-base font-medium text-[#171c19] hover:text-[#1b4332] hover:bg-[#efe9df]/60 min-h-[44px] px-3 rounded-lg flex items-center transition-colors"
+                whileHover={{ x: 5, color: "#2d6a4f" }}
+                className="text-base font-medium text-slate-700 hover:text-[#2d6a4f] py-2 transition-colors"
               >
                 {item.label}
-              </a>
+              </motion.a>
             ))}
-            <a
+            <motion.a
               href={getLink("#contacto")}
               onClick={close}
-              className="mt-3 text-center font-semibold text-[#fdfbf7] bg-[#1b4332] hover:bg-[#132a1e] min-h-[48px] flex items-center justify-center rounded-lg transition-colors"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="mt-3 text-center font-semibold text-white bg-gradient-to-r from-[#2d6a4f] to-emerald-500 hover:from-[#1b4332] hover:to-[#2d6a4f] py-3 rounded-full transition-all"
             >
-              {t("nav.start_now")}
-            </a>
+              {t("nav.start_now") || "Empezar ahora"}
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
       )}
     </header>
   );

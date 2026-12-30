@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
-import { MapPin, MessageCircle, ArrowRight } from "lucide-react";
+import { MapPin, MessageCircle, Home, Building2, Users, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { LOCAL_PAGES } from "../data/localPagesData";
+
+const ICONS = [Home, Building2, Users];
 
 const LocalLandingPage = ({ cityKey }) => {
   const { lang } = useTranslation();
@@ -15,86 +17,86 @@ const LocalLandingPage = ({ cityKey }) => {
   };
 
   return (
-    <div className="bg-[#f7f4ee]">
+    <div className="bg-white">
       {/* Hero local */}
-      <section className="pt-28 pb-16 md:pt-32 md:pb-20 bg-[#132a1e] text-[#fdfbf7]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6">
-          <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#b8d4c5] mb-4">
-            <MapPin size={14} aria-hidden="true" />
-            <span>{copy.badge}</span>
-          </p>
+      <section
+        className="pt-28 pb-16 md:pt-36 md:pb-24 text-white relative overflow-hidden"
+        style={{ background: "radial-gradient(circle at 20% 30%, #1b4332 0%, #0a2118 100%)" }}
+      >
+        <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-widest mb-6">
+            <MapPin size={14} />
+            {copy.badge}
+          </span>
 
           <h1
-            className="font-display font-semibold tracking-[-0.025em] text-[#fdfbf7] mb-5 leading-[1.1]"
-            style={{ fontSize: "clamp(2rem, 4.6vw, 3.3rem)" }}
+            className="font-black tracking-tight text-white mb-6 leading-tight"
+            style={{ fontFamily: "'Outfit', 'Inter', sans-serif", fontSize: "clamp(2rem, 5vw, 3.3rem)" }}
           >
             {copy.h1}
           </h1>
 
-          <p className="text-[#d6e4dc] text-base md:text-lg max-w-3xl leading-relaxed mb-8">
+          <p className="text-slate-200 text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-10">
             {copy.intro}
           </p>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-4">
             <button
-              type="button"
               onClick={handleWhatsAppClick}
-              className="inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-lg bg-[#fdfbf7] hover:bg-[#efe9df] text-[#132a1e] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold shadow-xl transition-all cursor-pointer"
             >
-              <MessageCircle size={18} aria-hidden="true" />
-              <span>{copy.ctaPrimary}</span>
+              <MessageCircle size={20} />
+              {copy.ctaPrimary}
             </button>
             <Link
               to="/#planes"
-              className="inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-lg bg-transparent hover:bg-white/10 text-[#fdfbf7] font-medium border border-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 transition-all"
             >
-              <span>{copy.ctaSecondary}</span>
-              <ArrowRight size={17} aria-hidden="true" />
+              {copy.ctaSecondary}
+              <ArrowRight size={18} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Modalidades y zonas */}
-      <section className="py-14 md:py-20 bg-[#f7f4ee] border-b border-[#171c19]/8">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7">
-            <h2
-              className="font-display font-semibold tracking-[-0.02em] text-[#171c19] mb-6"
-              style={{ fontSize: "clamp(1.6rem, 3vw, 2.1rem)" }}
-            >
-              {copy.highlightsTitle}
-            </h2>
+      {/* Modalidades y diferenciales */}
+      <section className="py-16 md:py-20 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2
+            className="text-2xl md:text-3xl font-black text-slate-900 text-center mb-12"
+            style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
+          >
+            {copy.highlightsTitle}
+          </h2>
 
-            <div className="bg-[#fdfbf7] border border-[#171c19]/10 rounded-xl px-6 divide-y divide-[#171c19]/10">
-              {copy.highlights.map((item, idx) => (
-                <div key={item.title} className="py-5 flex items-baseline gap-4">
-                  <span className="text-xs font-semibold text-[#2d6a4f] tabular-nums w-6 flex-shrink-0">
-                    0{idx + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-base font-semibold text-[#171c19] mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-[#4a544e] text-sm leading-relaxed">
-                      {item.desc}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            {copy.highlights.map((item, idx) => {
+              const Icon = ICONS[idx % ICONS.length];
+              return (
+                <div
+                  key={item.title}
+                  className="p-7 rounded-2xl bg-white border border-slate-200/80 shadow-sm"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#2d6a4f] flex items-center justify-center mb-5">
+                    <Icon size={24} />
                   </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          <div className="lg:col-span-5 bg-[#fdfbf7] border border-[#171c19]/10 rounded-xl p-6">
-            <h3 className="font-display text-lg font-semibold text-[#171c19] mb-4">
-              {copy.zonesTitle}
-            </h3>
-            <div className="flex flex-wrap gap-2">
+          {/* Cobertura por zonas */}
+          <div className="p-8 rounded-3xl bg-white border border-emerald-100 text-center shadow-sm">
+            <h3 className="text-lg font-bold text-slate-900 mb-5">{copy.zonesTitle}</h3>
+            <div className="flex flex-wrap justify-center gap-2.5">
               {copy.zones.map((zone) => (
                 <span
                   key={zone}
-                  className="px-3 py-1.5 rounded-md bg-[#efe9df] text-[#1b4332] text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200/70 text-[#1b4332] text-sm font-semibold"
                 >
+                  <CheckCircle2 size={14} />
                   {zone}
                 </span>
               ))}
@@ -103,33 +105,33 @@ const LocalLandingPage = ({ cityKey }) => {
         </div>
       </section>
 
-      {/* FAQs locales */}
-      <section className="py-14 md:py-20 bg-[#fdfbf7]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6">
+      {/* FAQs locales citables */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-3xl mx-auto px-6">
           <h2
-            className="font-display font-semibold tracking-[-0.02em] text-[#171c19] mb-8"
-            style={{ fontSize: "clamp(1.6rem, 3vw, 2.1rem)" }}
+            className="text-2xl md:text-3xl font-black text-slate-900 text-center mb-10"
+            style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
           >
             {copy.faqsTitle}
           </h2>
 
-          <div className="divide-y divide-[#171c19]/10 border-y border-[#171c19]/10">
+          <div className="space-y-4">
             {copy.faqs.map((faq) => (
-              <div key={faq.q} className="py-5">
-                <h3 className="text-base font-semibold text-[#171c19] mb-1.5">{faq.q}</h3>
-                <p className="text-[#4a544e] text-sm sm:text-base leading-relaxed">{faq.a}</p>
+              <div key={faq.q} className="p-6 rounded-2xl border border-slate-200 bg-slate-50/50">
+                <h3 className="text-base font-bold text-slate-900 mb-2">{faq.q}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{faq.a}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10">
-            <p className="text-[#525c56] text-sm mb-2">{copy.crossLinkLabel}</p>
+          <div className="mt-12 text-center pt-8 border-t border-slate-100">
+            <p className="text-slate-500 text-sm mb-3">{copy.crossLinkLabel}</p>
             <Link
               to={copy.crossLinkTo}
-              className="inline-flex items-center gap-2 min-h-[44px] text-[#1b4332] font-semibold hover:underline"
+              className="inline-flex items-center gap-2 text-[#2d6a4f] font-bold hover:underline"
             >
-              <span>{copy.crossLinkText}</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              {copy.crossLinkText}
+              <ArrowRight size={16} />
             </Link>
           </div>
         </div>

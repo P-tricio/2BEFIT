@@ -1,6 +1,7 @@
 import React from "react";
 import Hero from "./Hero";
 import Problem from "./Problem";
+import Benefits from "./Benefits";
 import HowItWorks from "./HowItWorks";
 import Testimonials from "./Testimonials";
 import Plans from "./Plans";
@@ -15,13 +16,14 @@ const Home = () => {
     <>
       <Hero />
       <Problem />
+      <Benefits />
       <HowItWorks />
       <Testimonials />
       <Plans />
       <InPersonTraining />
-      <LeadMagnet />
-      <FAQ />
       <Instagram />
+      <FAQ />
+      <LeadMagnet />
       <Contact />
     </>
   );
