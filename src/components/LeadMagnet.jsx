@@ -52,6 +52,7 @@ const LeadMagnet = () => {
       sectionRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
+
   const [unlockedGuide, setUnlockedGuide] = useState(() => {
     try {
       const saved = sessionStorage.getItem("2befit_lead_unlocked");
@@ -128,7 +129,6 @@ const LeadMagnet = () => {
       }),
     }).catch(() => null);
 
-    // Wait at most 1.5s so FormSubmit keeps sending in background without blocking PDF unlock
     await Promise.race([
       submitPromise,
       new Promise((resolve) => setTimeout(resolve, 1500)),
@@ -174,27 +174,27 @@ const LeadMagnet = () => {
     <section
       ref={sectionRef}
       id="guia-gratuita"
-      className="py-16 md:py-24 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden"
+      className="scroll-mt-20 py-14 md:py-20 bg-[#fdfbf7] border-b border-[#171c19]/8"
     >
-      <div className="max-w-6xl mx-auto px-6 lg:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-widest mb-4">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+        <div className="max-w-2xl mb-10">
+          <p className="text-xs font-semibold text-[#2d6a4f] mb-2">
             {data.badge}
-          </span>
+          </p>
           <h2
-            className="text-3xl md:text-5xl font-black text-slate-900 mb-4 leading-tight"
-            style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
+            className="font-display font-semibold tracking-[-0.02em] text-[#171c19] leading-[1.15] mb-3"
+            style={{ fontSize: "clamp(1.7rem, 3.2vw, 2.35rem)" }}
           >
             {data.title}
           </h2>
-          <p className="text-slate-600 text-base md:text-lg leading-relaxed">
+          <p className="text-[#4a544e] text-base leading-relaxed">
             {data.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left: Protocol Cards Selector */}
-          <div className="lg:col-span-7 flex flex-col gap-4 justify-between">
+          <div className="lg:col-span-6 flex flex-col gap-3 justify-between">
             {Object.entries(GUIDE_META).map(([key, meta]) => {
               const Icon = meta.icon;
               const item = data.guides[key];
@@ -208,34 +208,34 @@ const LeadMagnet = () => {
                     setSelectedGuide(key);
                     if (key === "pareja") setTargetType("pareja");
                   }}
-                  className={`text-left rounded-2xl p-6 border-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] flex items-start gap-5 cursor-pointer ${
+                  className={`text-left rounded-xl p-5 border transition-colors duration-150 flex items-start gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] ${
                     isActive
-                      ? "bg-white border-emerald-500 shadow-lg shadow-emerald-500/10"
-                      : "bg-white/75 border-slate-200 hover:border-emerald-300"
+                      ? "bg-[#f7f4ee] border-[#1b4332] ring-1 ring-[#1b4332]"
+                      : "bg-[#f7f4ee]/60 border-[#171c19]/12 hover:bg-[#f7f4ee]"
                   }`}
                 >
                   <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                    className={`w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0 ${
                       isActive
-                        ? "bg-emerald-500 text-white"
-                        : "bg-emerald-50 text-emerald-700"
+                        ? "bg-[#1b4332] text-[#fdfbf7]"
+                        : "bg-[#efe9df] text-[#1b4332]"
                     }`}
                   >
-                    <Icon size={22} />
+                    <Icon size={20} aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-xs font-semibold text-[#2d6a4f]">
                         {item.tag}
                       </span>
-                      <span className="text-xs font-semibold text-slate-400">
-                        PDF · ES / EN
+                      <span className="text-xs text-[#657069]">
+                        · PDF (ES / EN)
                       </span>
                     </div>
-                    <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mb-1">
+                    <h3 className="text-base sm:text-lg font-semibold text-[#171c19] mb-1">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">
+                    <p className="text-sm text-[#4a544e] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -244,23 +244,20 @@ const LeadMagnet = () => {
             })}
           </div>
 
-          {/* Right: Interactive Form / Unlocked PDF Card */}
-          <div className="lg:col-span-5">
-            <div className="h-full bg-gradient-to-br from-[#1b4332] to-[#0a2118] text-white rounded-3xl p-8 md:p-9 shadow-2xl border border-emerald-500/20 flex flex-col justify-between">
+          {/* Right: Form / Unlocked PDF Card */}
+          <div className="lg:col-span-6">
+            <div className="h-full bg-[#132a1e] text-[#fdfbf7] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
               {unlockedGuide ? (
                 <div className="flex flex-col h-full justify-between gap-6">
                   <div>
-                    <div className="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
-                      <CheckCircle2 size={15} />
-                      {data.unlocked.badge}
+                    <div className="inline-flex items-center gap-2 text-[#b8d4c5] text-xs font-semibold mb-3">
+                      <CheckCircle2 size={16} aria-hidden="true" />
+                      <span>{data.unlocked.badge}</span>
                     </div>
-                    <h3
-                      className="text-2xl font-black text-white mb-2"
-                      style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
-                    >
+                    <h3 className="font-display text-2xl font-semibold text-[#fdfbf7] mb-2">
                       {unlockedGuide.guideTitle}
                     </h3>
-                    <p className="text-emerald-100/80 text-sm leading-relaxed mb-6">
+                    <p className="text-[#d6e4dc] text-sm leading-relaxed mb-6">
                       {data.unlocked.desc}
                     </p>
 
@@ -268,41 +265,41 @@ const LeadMagnet = () => {
                       <a
                         href={unlockedGuide.pdfUrl}
                         download={unlockedGuide.filename}
-                        className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-[#0a2118] font-extrabold px-6 py-4 rounded-xl shadow-lg shadow-emerald-500/25 transition-all"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#fdfbf7] hover:bg-[#efe9df] text-[#132a1e] font-semibold px-5 min-h-[48px] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
-                        <FileDown size={19} />
-                        {data.unlocked.download_cta}
+                        <FileDown size={18} aria-hidden="true" />
+                        <span>{data.unlocked.download_cta}</span>
                       </a>
 
                       <a
                         href={unlockedGuide.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 transition-all text-sm"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-[#fdfbf7] font-medium px-5 min-h-[48px] rounded-lg border border-white/20 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                       >
-                        <ExternalLink size={16} />
-                        {data.unlocked.open_cta}
+                        <ExternalLink size={16} aria-hidden="true" />
+                        <span>{data.unlocked.open_cta}</span>
                       </a>
                     </div>
                   </div>
 
                   <div className="pt-5 border-t border-white/15">
-                    <p className="text-xs text-emerald-200/85 mb-3">
+                    <p className="text-xs text-[#c8dbd0] mb-3">
                       {data.unlocked.bridge_prompt}
                     </p>
                     <a
                       href={buildWhatsAppHref(unlockedGuide)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-5 py-3.5 rounded-xl transition-all text-sm"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#2d6a4f] hover:bg-[#357a5b] text-[#fdfbf7] font-semibold px-5 min-h-[48px] rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <MessageCircle size={18} />
-                      {data.unlocked.whatsapp_cta}
+                      <MessageCircle size={18} aria-hidden="true" />
+                      <span>{data.unlocked.whatsapp_cta}</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => setUnlockedGuide(null)}
-                      className="w-full mt-3 text-xs text-emerald-300/80 hover:text-white underline"
+                      className="w-full mt-2 min-h-[44px] text-xs text-[#b8d4c5] hover:text-white underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
                     >
                       {data.unlocked.change_cta}
                     </button>
@@ -311,20 +308,16 @@ const LeadMagnet = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">
+                    <p className="text-xs font-semibold text-[#b8d4c5] mb-1">
                       {activeCopy.tag}
-                    </div>
-                    <h3
-                      className="text-xl md:text-2xl font-black text-white leading-snug"
-                      style={{ fontFamily: "'Outfit', 'Inter', sans-serif" }}
-                    >
+                    </p>
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#fdfbf7] leading-snug">
                       {activeCopy.title}
                     </h3>
                   </div>
 
-                  {/* Modality toggle (Individual / Pareja) */}
                   <div>
-                    <span className="block text-xs font-semibold text-emerald-100/80 mb-1.5">
+                    <span className="block text-xs font-medium text-[#d6e4dc] mb-1.5">
                       {data.form.modality_label}
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -337,10 +330,10 @@ const LeadMagnet = () => {
                           type="button"
                           aria-pressed={targetType === opt.id}
                           onClick={() => setTargetType(opt.id)}
-                          className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${
+                          className={`min-h-[44px] px-3 rounded-lg text-sm font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                             targetType === opt.id
-                              ? "bg-emerald-500 text-[#0a2118] border-emerald-400"
-                              : "bg-white/5 text-white/85 border-white/15 hover:bg-white/10"
+                              ? "bg-[#fdfbf7] text-[#132a1e] border-[#fdfbf7]"
+                              : "bg-white/10 text-[#fdfbf7] border-white/20 hover:bg-white/15"
                           }`}
                         >
                           {opt.label}
@@ -349,11 +342,10 @@ const LeadMagnet = () => {
                     </div>
                   </div>
 
-                  {/* Goal selector */}
                   <div>
                     <label
                       htmlFor="lead-goal"
-                      className="block text-xs font-semibold text-emerald-100/80 mb-1.5"
+                      className="block text-xs font-medium text-[#d6e4dc] mb-1.5"
                     >
                       {data.form.goal_label}
                     </label>
@@ -361,10 +353,10 @@ const LeadMagnet = () => {
                       id="lead-goal"
                       value={mainGoal}
                       onChange={(e) => setMainGoal(e.target.value)}
-                      className="w-full rounded-xl bg-[#0e291e] border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-lg bg-[#0d1f16] border border-white/25 px-3.5 min-h-[44px] text-base text-[#fdfbf7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8d4c5]"
                     >
                       {Object.entries(data.goals).map(([gKey, gLabel]) => (
-                        <option key={gKey} value={gKey} className="bg-[#0e291e] text-white">
+                        <option key={gKey} value={gKey} className="bg-[#0d1f16] text-white">
                           {gLabel}
                         </option>
                       ))}
@@ -374,7 +366,7 @@ const LeadMagnet = () => {
                   <div>
                     <label
                       htmlFor="lead-name"
-                      className="block text-xs font-semibold text-emerald-100/80 mb-1.5"
+                      className="block text-xs font-medium text-[#d6e4dc] mb-1.5"
                     >
                       {data.form.name_label}
                     </label>
@@ -385,14 +377,14 @@ const LeadMagnet = () => {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder={data.form.name_placeholder}
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-lg bg-[#0d1f16] border border-white/25 px-3.5 min-h-[44px] text-base text-[#fdfbf7] placeholder-[#9eb8aa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8d4c5]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="lead-email"
-                      className="block text-xs font-semibold text-emerald-100/80 mb-1.5"
+                      className="block text-xs font-medium text-[#d6e4dc] mb-1.5"
                     >
                       {data.form.email_label}
                     </label>
@@ -403,14 +395,14 @@ const LeadMagnet = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={data.form.email_placeholder}
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-lg bg-[#0d1f16] border border-white/25 px-3.5 min-h-[44px] text-base text-[#fdfbf7] placeholder-[#9eb8aa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8d4c5]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="lead-phone"
-                      className="block text-xs font-semibold text-emerald-100/80 mb-1.5"
+                      className="block text-xs font-medium text-[#d6e4dc] mb-1.5"
                     >
                       {data.form.phone_label}
                     </label>
@@ -420,12 +412,12 @@ const LeadMagnet = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+34 600 000 000"
-                      className="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-emerald-400"
+                      className="w-full rounded-lg bg-[#0d1f16] border border-white/25 px-3.5 min-h-[44px] text-base text-[#fdfbf7] placeholder-[#9eb8aa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8d4c5]"
                     />
                   </div>
 
-                  <div className="space-y-2.5 pt-1 text-xs text-emerald-100/85">
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <div className="space-y-3 pt-1 text-xs text-[#d6e4dc]">
+                    <label className="flex items-start gap-3 cursor-pointer select-none min-h-[44px]">
                       <input
                         type="checkbox"
                         checked={privacyAccepted}
@@ -433,13 +425,13 @@ const LeadMagnet = () => {
                           setPrivacyAccepted(e.target.checked);
                           if (e.target.checked) setErrorMsg("");
                         }}
-                        className="mt-0.5 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-400"
+                        className="mt-0.5 w-5 h-5 text-base rounded border-white/35 bg-[#0d1f16] accent-[#b8d4c5] flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8d4c5]"
                       />
                       <span className="leading-relaxed">
                         {lang === "en" ? (
                           <>
                             I accept the{" "}
-                            <Link to="/privacidad" className="text-emerald-300 underline font-semibold">
+                            <Link to="/privacidad" className="text-[#fdfbf7] underline font-semibold">
                               Privacy Policy
                             </Link>{" "}
                             (data sent via FormSubmit to deliver the selected PDF guide). *
@@ -447,7 +439,7 @@ const LeadMagnet = () => {
                         ) : (
                           <>
                             He leído y acepto la{" "}
-                            <Link to="/privacidad" className="text-emerald-300 underline font-semibold">
+                            <Link to="/privacidad" className="text-[#fdfbf7] underline font-semibold">
                               Política de Privacidad
                             </Link>{" "}
                             para recibir y desbloquear la guía (procesado vía FormSubmit). *
@@ -455,14 +447,14 @@ const LeadMagnet = () => {
                         )}
                       </span>
                     </label>
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <label className="flex items-start gap-3 cursor-pointer select-none min-h-[44px]">
                       <input
                         type="checkbox"
                         checked={marketingConsent}
                         onChange={(e) => setMarketingConsent(e.target.checked)}
-                        className="mt-0.5 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-400"
+                        className="mt-0.5 w-5 h-5 text-base rounded border-white/35 bg-[#0d1f16] accent-[#b8d4c5] flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8d4c5]"
                       />
-                      <span className="leading-relaxed text-emerald-100/70">
+                      <span className="leading-relaxed text-[#b8d4c5]">
                         {lang === "en"
                           ? "I agree to receive training tips and offers from 2BEFIT by email or WhatsApp (optional)."
                           : "Autorizo a 2BEFIT a contactarme por email o WhatsApp sobre programas de entrenamiento (opcional)."}
@@ -471,7 +463,10 @@ const LeadMagnet = () => {
                   </div>
 
                   {errorMsg && (
-                    <p className="text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2">
+                    <p
+                      role="alert"
+                      className="text-xs font-semibold text-[#fde68a] bg-amber-950/60 border border-amber-400/40 rounded-lg px-3 py-2"
+                    >
                       {errorMsg}
                     </p>
                   )}
@@ -479,17 +474,19 @@ const LeadMagnet = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full mt-1 inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-[#0a2118] font-extrabold px-6 py-4 rounded-xl shadow-xl shadow-emerald-500/25 transition-all cursor-pointer"
+                    className="w-full mt-1 inline-flex items-center justify-center gap-2 bg-[#fdfbf7] hover:bg-[#efe9df] disabled:opacity-60 text-[#132a1e] font-semibold px-6 min-h-[48px] rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <FileDown size={19} />
-                    {isSubmitting ? data.form.submitting_cta : data.form.submit_cta}
+                    <FileDown size={18} aria-hidden="true" />
+                    <span>
+                      {isSubmitting ? data.form.submitting_cta : data.form.submit_cta}
+                    </span>
                   </button>
 
-                  <div className="flex items-start gap-2 text-[10px] text-emerald-100/65 mt-1 leading-relaxed">
-                    <ShieldCheck size={14} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-xs text-[#b8d4c5] mt-1 leading-relaxed">
+                    <ShieldCheck size={15} className="text-[#b8d4c5] flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       {data.form.privacy_note} Responsable: Patricio Escabias (2BEFIT) · Finalidad: envío de guía y contacto autorizado · Derechos en{" "}
-                      <Link to="/privacidad" className="underline text-emerald-300">Privacidad</Link> o patricio@2befit.online.
+                      <Link to="/privacidad" className="underline text-[#fdfbf7]">Privacidad</Link> o patricio@2befit.online.
                     </span>
                   </div>
                 </form>

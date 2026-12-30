@@ -1,15 +1,4 @@
-/* ==========================================
-   App.css — 2BEFIT
-   Minimal legacy overrides. Design system
-   is fully managed by Tailwind CSS v4.
-   ========================================== */
-
-/* Reset conflicting legacy rules (excluding padding/margin - managed by Tailwind) */
-/* section {
-  padding: 0;
-  margin: 0;
-  text-align: unset;
-} */
+/* App.css — 2BEFIT */
 
 h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0;
@@ -22,15 +11,6 @@ p {
   font-size: inherit;
 }
 
-/* WhatsApp floating button (kept for legacy component) */
-.whatsapp-float-btn {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 49;
-}
-
-/* Smooth scroll */
 html {
   scroll-behavior: smooth;
 }

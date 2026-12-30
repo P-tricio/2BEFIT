@@ -1,5 +1,4 @@
 import { useTranslation } from "../i18n/LanguageProvider";
-import { motion } from "framer-motion";
 import { MessageCircle, Mail } from "lucide-react";
 
 const Contact = () => {
@@ -9,94 +8,54 @@ const Contact = () => {
   const message = data.whatsapp_message || "Hola, me interesa el programa 2BEFIT";
 
   const handleWhatsAppClick = () => {
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
-    <section id="contacto" className="py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
-      {/* Decorative background blurs */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-3xl rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/5 blur-3xl rounded-full pointer-events-none" />
-
-      <div className="max-w-3xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-gradient-to-br from-[#1b4332] to-[#0f2818] rounded-3xl p-12 md:p-16 text-center shadow-2xl relative overflow-hidden border border-emerald-500/20"
-        >
-          {/* Animated gradient orbs */}
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-
-          {/* Decorative rings */}
-          <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full border border-white/10" />
-          <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full border border-white/10" />
-          <div className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full border border-white/10" />
-
-          <div className="relative z-20">
-            <motion.span
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="inline-block bg-gradient-to-r from-emerald-500 to-emerald-400 text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6 shadow-lg"
+    <section
+      id="contacto"
+      className="scroll-mt-20 py-14 md:py-20 bg-[#132a1e] text-[#fdfbf7]"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-semibold text-[#b8d4c5] mb-2">
+              {data.pre}
+            </p>
+            <h2
+              className="font-display font-semibold tracking-[-0.02em] text-[#fdfbf7] leading-[1.12] mb-3"
+              style={{ fontSize: "clamp(1.85rem, 3.6vw, 2.75rem)" }}
             >
-              {data.pre || "Contáctanos"}
-            </motion.span>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-3xl md:text-5xl font-black text-white mb-5 leading-tight"
-              style={{
-                fontFamily: "'Outfit', 'Inter', sans-serif",
-              }}
-            >
-              {data.title || "¿Listo para transformar tu vida?"}
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-emerald-100/80 text-base mb-12 max-w-lg mx-auto leading-relaxed"
-            >
+              {data.title}
+            </h2>
+            <p className="text-[#d6e4dc] text-base leading-relaxed max-w-xl">
               {data.paragraph}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-6 justify-center mt-8"
-            >
-              <motion.button
-                onClick={handleWhatsAppClick}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl text-base group"
-              >
-                <MessageCircle size={20} className="group-hover:scale-110 transition-transform" />
-                {data.whatsapp_cta || "Escríbenos por WhatsApp"}
-              </motion.button>
-
-              <motion.a
-                href="mailto:patricio@2befit.online?subject=Interesado%20en%202BEFIT"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center justify-center gap-3 bg-white/15 hover:bg-white/25 text-white font-bold px-8 py-5 rounded-full border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-lg hover:shadow-xl text-base group"
-              >
-                <Mail size={20} className="group-hover:scale-110 transition-transform" />
-                {data.email_cta || "Envíanos un email"}
-              </motion.a>
-            </motion.div>
+            </p>
           </div>
-        </motion.div>
+
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+            <button
+              type="button"
+              onClick={handleWhatsAppClick}
+              className="inline-flex items-center justify-center gap-2.5 bg-[#fdfbf7] hover:bg-[#efe9df] text-[#132a1e] font-semibold px-6 min-h-[48px] rounded-lg transition-colors duration-150 text-sm sm:text-base cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#132a1e]"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>{data.whatsapp_cta}</span>
+            </button>
+
+            <a
+              href="mailto:patricio@2befit.online?subject=Consulta%202BEFIT"
+              className="inline-flex items-center justify-center gap-2.5 bg-transparent hover:bg-white/10 text-[#fdfbf7] font-medium px-6 min-h-[48px] rounded-lg border border-white/25 transition-colors duration-150 text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <Mail size={18} aria-hidden="true" />
+              <span>{data.email_cta}</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

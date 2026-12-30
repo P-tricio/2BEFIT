@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 // eslint-disable-next-line no-unused-vars -- Used as JSX namespace (<motion.*>)
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { useTranslation } from "../i18n/LanguageProvider";
 
 const GOOGLE_REVIEW_URL = "https://g.page/r/CeQHaJ04PpRqEBM/review";
@@ -11,23 +11,23 @@ const GOOGLE_MAPS_URL =
 const AVATAR_COLORS = [
   { bg: "#1b4332", text: "#ffffff" },
   { bg: "#2d6a4f", text: "#ffffff" },
-  { bg: "#1e3a5f", text: "#ffffff" },
-  { bg: "#4c1d95", text: "#ffffff" },
-  { bg: "#7c2d12", text: "#ffffff" },
+  { bg: "#3a4f41", text: "#ffffff" },
+  { bg: "#6b4c35", text: "#ffffff" },
+  { bg: "#2f3e46", text: "#ffffff" },
 ];
 
 const StarRow = ({ count = 5 }) => (
   <div className="flex gap-1" aria-label={`${count} / 5`}>
     {[...Array(5)].map((_, i) => (
-      <svg
+      <span
         key={i}
-        width="17"
-        height="17"
-        viewBox="0 0 24 24"
-        fill={i < Math.round(count) ? "#f59e0b" : "#e2e8f0"}
+        aria-hidden="true"
+        className={`text-sm leading-none ${
+          i < Math.round(count) ? "text-[#b45309]" : "text-[#d6d3cd]"
+        }`}
       >
-        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-      </svg>
+        ★
+      </span>
     ))}
   </div>
 );
@@ -53,7 +53,7 @@ const GoogleGlyph = () => (
   </svg>
 );
 
-const ReviewAvatar = ({ photoUri, initials, bgColor, className }) => {
+const ReviewAvatar = ({ photoUri, initials, bgColor, size = 48, className = "" }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
@@ -65,6 +65,8 @@ const ReviewAvatar = ({ photoUri, initials, bgColor, className }) => {
       <img
         src={photoUri}
         alt={initials}
+        width={size}
+        height={size}
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setImgFailed(true)}
@@ -75,7 +77,7 @@ const ReviewAvatar = ({ photoUri, initials, bgColor, className }) => {
 
   return (
     <div
-      className={`${className} rounded-full flex items-center justify-center font-bold text-white`}
+      className={`${className} rounded-full flex items-center justify-center font-semibold text-white`}
       style={{ backgroundColor: bgColor }}
     >
       {initials}
@@ -135,9 +137,7 @@ const Testimonials = () => {
           reviewUrl: payload.reviewUrl || GOOGLE_REVIEW_URL,
         });
       })
-      .catch(() => {
-        // Keep localized fallback testimonials when API is offline or not yet configured
-      });
+      .catch(() => {});
 
     return () => controller.abort();
   }, [lang, data.google_verified_role]);
@@ -168,35 +168,28 @@ const Testimonials = () => {
   return (
     <section
       id="testimonios"
-      className="bg-slate-50/90 py-16 md:py-24 relative overflow-hidden border-b border-slate-100"
+      className="scroll-mt-20 bg-[#f7f4ee] py-14 md:py-20 border-b border-[#171c19]/8"
     >
-      <div className="max-w-5xl mx-auto px-6 lg:px-10 relative z-10">
-        {/* Title & Google Trust Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.45 }}
-          className="text-center mb-12"
-        >
-          <h2
-            className="font-black text-slate-900 mb-3"
-            style={{
-              fontFamily: "'Outfit', 'Inter', sans-serif",
-              fontSize: "clamp(1.7rem, 3.5vw, 2.4rem)",
-            }}
-          >
-            {data.title || "Lo que dicen nuestros clientes"}
-          </h2>
-          <p className="text-slate-600 text-base max-w-2xl mx-auto">
-            {data.subtitle || "Historias reales de transformación y éxito con 2BEFIT"}
-          </p>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+        {/* Header + Google Trust Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-xl">
+            <h2
+              className="font-display font-semibold tracking-[-0.02em] text-[#171c19] leading-[1.15] mb-2"
+              style={{ fontSize: "clamp(1.7rem, 3.2vw, 2.35rem)" }}
+            >
+              {data.title}
+            </h2>
+            <p className="text-[#4a544e] text-base">
+              {data.subtitle}
+            </p>
+          </div>
 
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl sm:rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs sm:text-sm shadow-sm">
-            <span className="inline-flex items-center gap-2 font-bold text-slate-900">
+          <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#171c19]/12 bg-[#fdfbf7] px-4 py-1.5 text-sm">
+            <span className="inline-flex items-center gap-2 font-semibold text-[#171c19] min-h-[40px]">
               <GoogleGlyph />
               {formattedRating && googleState.userRatingCount ? (
-                <span>
+                <span className="tabular-nums">
                   {formattedRating} ★ · {googleState.userRatingCount}{" "}
                   {data.reviews_word || "reseñas"}
                 </span>
@@ -205,132 +198,122 @@ const Testimonials = () => {
               )}
             </span>
 
-            <span className="hidden sm:inline-block h-3.5 w-px bg-slate-200" aria-hidden="true" />
+            <span className="hidden sm:inline-block h-4 w-px bg-[#171c19]/12" aria-hidden="true" />
 
             <span className="inline-flex items-center gap-3">
               <a
                 href={googleState.placeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#1b4332] hover:text-[#2d6a4f] hover:underline"
+                className="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-[#1b4332] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] rounded"
               >
                 {data.view_on_google || "Ver en Google"}
-                <ExternalLink size={13} />
+                <ExternalLink size={14} aria-hidden="true" />
               </a>
-              <span className="text-slate-300" aria-hidden="true">
-                |
-              </span>
+              <span className="text-[#171c19]/25" aria-hidden="true">|</span>
               <a
                 href={googleState.reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-slate-600 hover:text-slate-950 hover:underline"
+                className="inline-flex items-center min-h-[44px] font-medium text-[#4a544e] hover:text-[#171c19] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] rounded"
               >
                 {data.leave_review || "Dejar reseña"}
               </a>
             </span>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Single Editorial Review Card */}
+        {/* Editorial Review Card */}
         {currentItem && (
-          <div className="max-w-3xl mx-auto">
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.1)] p-7 sm:p-10 md:p-12">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${isLiveGoogle ? "g" : "f"}-${safeActive}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {/* Card Top: Stars + Verified Tag + Quote Mark */}
-                  <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <StarRow count={currentItem.rating} />
-                      <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-0.5 text-xs font-semibold text-[#1b4332]">
-                        {currentItem.role}
-                      </span>
-                    </div>
-                    <Quote
-                      size={32}
-                      className="text-emerald-600/20 flex-shrink-0 hidden sm:block"
-                      strokeWidth={1.5}
-                    />
+          <div className="bg-[#fdfbf7] rounded-xl border border-[#171c19]/10 p-6 sm:p-9 lg:p-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${isLiveGoogle ? "g" : "f"}-${safeActive}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <StarRow count={currentItem.rating} />
+                    <span className="text-xs font-medium text-[#1b4332] bg-[#efe9df] px-2.5 py-1 rounded-md">
+                      {currentItem.role}
+                    </span>
                   </div>
+                  <span className="text-xs font-medium text-[#525c56] tabular-nums">
+                    {safeActive + 1} / {items.length}
+                  </span>
+                </div>
 
-                  {/* Editorial Quote */}
-                  <blockquote className="text-base sm:text-lg leading-relaxed text-slate-800 font-normal mb-8 min-h-[5.5rem] whitespace-pre-line">
-                    "{currentItem.text}"
-                  </blockquote>
+                <blockquote className="text-base sm:text-lg leading-relaxed text-[#171c19] mb-7 min-h-[4.5rem] whitespace-pre-line">
+                  “{currentItem.text}”
+                </blockquote>
 
-                  {/* Card Footer: Compact Author + Arrows */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-100">
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <ReviewAvatar
-                        photoUri={currentItem.photoUri}
-                        initials={currentInitials}
-                        bgColor={currentPalette.bg}
-                        className="w-12 h-12 sm:w-14 sm:h-14 text-base ring-2 ring-emerald-500/15 shadow-sm flex-shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <div className="text-base font-bold text-slate-900 truncate">
-                          {currentItem.cite}
-                        </div>
-                        <div className="text-xs sm:text-sm text-slate-500 font-medium">
-                          {isLiveGoogle ? "Google Maps · 5,0 ★" : "2BEFIT"}
-                        </div>
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#171c19]/10">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <ReviewAvatar
+                      photoUri={currentItem.photoUri}
+                      initials={currentInitials}
+                      bgColor={currentPalette.bg}
+                      size={48}
+                      className="w-12 h-12 text-sm flex-shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-base font-semibold text-[#171c19] truncate">
+                        {currentItem.cite}
+                      </div>
+                      <div className="text-xs text-[#525c56] font-medium">
+                        {isLiveGoogle ? "Google Maps · 5,0 ★" : "2BEFIT"}
                       </div>
                     </div>
-
-                    {/* Controls */}
-                    <div className="flex items-center gap-2.5 ml-auto">
-                      <span className="text-xs font-semibold text-slate-400 mr-1 tabular-nums">
-                        {safeActive + 1} / {items.length}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={prev}
-                        aria-label="Anterior testimonio"
-                        className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#2d6a4f] hover:text-[#2d6a4f] hover:bg-emerald-50 transition-colors"
-                      >
-                        <ChevronLeft size={18} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={next}
-                        aria-label="Siguiente testimonio"
-                        className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#2d6a4f] hover:text-[#2d6a4f] hover:bg-emerald-50 transition-colors"
-                      >
-                        <ChevronRight size={18} />
-                      </button>
-                    </div>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
 
-            {/* Reviewer Quick Switcher Pills */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                  <div className="flex items-center gap-2 ml-auto">
+                    <button
+                      type="button"
+                      onClick={prev}
+                      aria-label="Anterior testimonio"
+                      className="w-11 h-11 rounded-lg border border-[#171c19]/15 bg-[#f7f4ee] flex items-center justify-center text-[#171c19] hover:border-[#1b4332] hover:bg-[#efe9df] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f]"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={next}
+                      aria-label="Siguiente testimonio"
+                      className="w-11 h-11 rounded-lg border border-[#171c19]/15 bg-[#f7f4ee] flex items-center justify-center text-[#171c19] hover:border-[#1b4332] hover:bg-[#efe9df] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f]"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Quick Switcher inside same card footer */}
+            <div className="mt-6 pt-5 border-t border-[#171c19]/8 flex flex-wrap items-center gap-2">
               {items.map((item, i) => {
                 const selected = i === safeActive;
                 const palette = AVATAR_COLORS[i % AVATAR_COLORS.length];
                 return (
                   <button
-                    key={i}
+                    key={item.cite + i}
                     type="button"
                     onClick={() => setActive(i)}
                     aria-label={item.cite}
-                    className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold border transition-all ${
+                    aria-pressed={selected}
+                    className={`inline-flex items-center gap-2 rounded-lg px-3 min-h-[44px] text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d6a4f] ${
                       selected
-                        ? "bg-[#1b4332] border-[#1b4332] text-white shadow-sm"
-                        : "bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:text-[#1b4332]"
+                        ? "bg-[#1b4332] border-[#1b4332] text-[#fdfbf7]"
+                        : "bg-[#f7f4ee] border-[#171c19]/12 text-[#171c19] hover:bg-[#efe9df]"
                     }`}
                   >
                     <ReviewAvatar
                       photoUri={item.photoUri}
                       initials={getInitials(item.cite)}
                       bgColor={palette.bg}
+                      size={20}
                       className="w-5 h-5 text-[10px] flex-shrink-0"
                     />
                     <span>{getShortName(item.cite)}</span>
